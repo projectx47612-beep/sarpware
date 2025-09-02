@@ -1,0 +1,438 @@
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sarpware Solutions Service Catalogue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    /* Fade in animation */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+    /* Staggered animation delays */
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-700 { animation-delay: 0.7s; }
+    .delay-800 { animation-delay: 0.8s; }
+    .delay-900 { animation-delay: 0.9s; }
+    .delay-1000 { animation-delay: 1s; }
+
+    /* Navbar hover underline animation */
+    nav ul li a {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+      color: #2563eb; /* Tailwind blue-600 */
+      font-weight: 700;
+      transition: color 0.3s ease;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #3b82f6, #1e40af);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #1e40af; /* Tailwind blue-800 */
+      outline: none;
+    }
+    nav ul li a:hover::after,
+    nav ul li a:focus::after {
+      width: 100%;
+    }
+
+    /* Dropdown arrow rotation on hover */
+    .group:hover > button svg {
+      transform: rotate(180deg);
+      transition: transform 0.3s ease;
+    }
+
+    /* Button focus ring */
+    button:focus {
+      outline: none;
+      box-shadow: 0 0 10px 3px rgba(37, 99, 235, 0.6);
+      border-radius: 0.375rem;
+    }
+
+    /* Form input focus */
+    input:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 10px 3px rgba(37, 99, 235, 0.6);
+      border-radius: 0.375rem;
+      border-color: #1e40af;
+    }
+
+    /* Modern luxurious background gradient */
+    body {
+      background: linear-gradient(135deg, #f0f5ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+    }
+
+    /* Container with subtle shadow and glass effect */
+    main {
+      background: rgba(255 255 255 / 0.85);
+      box-shadow: 0 8px 32px 0 rgba(37, 99, 235, 0.15);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-radius: 1rem;
+      padding: 3rem 2rem;
+      margin-top: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Header style */
+    header {
+      background: #1e40af;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.7);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 0 1rem 1rem;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 900;
+      font-size: 1.25rem;
+      user-select: none;
+    }
+
+    /* Navbar container inside header */
+    header > div {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Navbar links container */
+    nav ul {
+      display: flex;
+      gap: 2rem;
+    }
+
+    /* Dropdown menu style */
+    .group ul {
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.15);
+      padding: 0.5rem 0;
+      min-width: 12rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #1e40af;
+    }
+    .group ul li a {
+      padding: 0.5rem 1.5rem;
+      display: block;
+      transition: background-color 0.3s ease;
+    }
+    .group ul li a:hover {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    /* Section headings */
+    h2, h3, h4 {
+      font-family: 'Georgia', serif;
+      text-shadow: 0 1px 2px rgba(30, 64, 175, 0.15);
+    }
+
+    h2 {
+      font-size: 2.25rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    h3 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      border-bottom: 3px solid #3b82f6;
+      padding-bottom: 0.25rem;
+      max-width: max-content;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+      border-radius: 0.25rem;
+      background: #eff6ff;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #2563eb;
+      letter-spacing: 0.03em;
+    }
+
+    /* Lists */
+    ul {
+      line-height: 1.7;
+    }
+    li strong {
+      color: #1e40af;
+    }
+
+    /* Italic paragraphs */
+    p.italic {
+      font-style: italic;
+      color: #3b82f6;
+      font-weight: 600;
+    }
+
+    /* Form styling */
+    form {
+      background: #e0e7ff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.2);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #1e3a8a;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: 2px solid #3b82f6;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      background: #f0f9ff;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #93c5fd;
+      font-weight: 500;
+    }
+    input:focus, textarea:focus {
+      box-shadow: 0 0 15px 4px rgba(37, 99, 235, 0.6);
+      border-color: #1e40af;
+      outline: none;
+    }
+    button {
+      background: linear-gradient(90deg, #3b82f6, #1e40af);
+      color: white;
+      font-weight: 900;
+      padding: 0.75rem 2rem;
+      border-radius: 2rem;
+      font-size: 1.125rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.6);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+      border: none;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    button:hover, button:focus {
+      background: linear-gradient(90deg, #1e40af, #3b82f6);
+      box-shadow: 0 12px 30px rgba(30, 64, 175, 0.8);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e40af;
+      color: #dbeafe;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: none;
+      box-shadow: 0 -4px 12px rgba(30, 64, 175, 0.7);
+      border-radius: 1rem 1rem 0 0;
+    }
+
+    /* Scroll smooth */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      main {
+        padding: 2rem 1rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+      }
+      header > div {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      h2 {
+        font-size: 1.75rem;
+      }
+      h3 {
+        font-size: 1.25rem;
+      }
+      h4 {
+        font-size: 1.125rem;
+      }
+      button {
+        width: 100%;
+        padding: 1rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with updated Navbar -->
+  <header class="fade-in-up delay-100" role="banner" aria-label="Primary Navigation">
+    <div>
+      <h1>Sarpware Solutions</h1>
+      <nav>
+        <ul>
+          <li><a href="#home" tabindex="0" aria-label="Home">Home</a></li>
+          <li><a href="#about" tabindex="0" aria-label="About Us">About Us</a></li>
+          <li class="group" aria-haspopup="true" aria-expanded="false">
+            <button aria-haspopup="true" aria-expanded="false" class="flex items-center cursor-pointer select-none" tabindex="0" aria-label="Service Offerings">
+              Service Offerings
+              <svg class="ml-1 w-3 h-3 fill-current transition-transform" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.25 7.5L10 12.25L14.75 7.5H5.25Z" /></svg>
+            </button>
+            <ul>
+              <li><a href="#catalog" tabindex="0" aria-label="This Catalog">This Catalog</a></li>
+            </ul>
+          </li>
+          <li><a href="#contact" tabindex="0" aria-label="Contact Us">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="fade-in-up delay-200" id="home" role="main">
+    <h2>Sarpware Solutions Service Catalogue</h2>
+
+    <section id="about" class="fade-in-up delay-300" aria-label="About Us Section">
+      <h3>About Us</h3>
+      <p class="italic">Sarpware Solutions is dedicated to providing tailored digital and consulting services to businesses of all sizes, helping them grow and succeed in a competitive market.</p>
+    </section>
+
+    <section id="catalog" class="fade-in-up delay-400" aria-label="Service Catalogue Section">
+      <h3>Service Catalogue</h3>
+
+      <section id="tier1" class="mb-10" aria-label="Tier 1 Entry & Growth">
+        <h4><span class="font-normal">1</span> Tier 1: Entry &amp; Growth</h4>
+        <p class="italic">Affordable and accessible solutions for early-career professionals, small business owners, and startups.</p>
+        <ul>
+          <li><strong>Career Counselling</strong> – Free</li>
+          <li><strong>One-Time Budgeting Consultation</strong> – Rs 3,500</li>
+          <li><strong>Budgeting Coaching Package</strong> – Rs 10,000</li>
+          <li><strong>Monthly Financial Coaching Subscription</strong> – Rs 8,000</li>
+          <li><strong>Data Analysis for Small Businesses</strong> – Rs 10,000</li>
+          <li><strong>TeachEase Premium Subscription</strong> – Rs 8,000</li>
+        </ul>
+      </section>
+
+      <section id="tier2" class="mb-10" aria-label="Tier 2 Professional Development & Digital Basics">
+        <h4><span class="font-normal">2</span> Tier 2: Professional Development &amp; Digital Basics</h4>
+        <p class="italic">For growing professionals and SMEs ready to invest for strategic growth.</p>
+        <ul>
+          <li><strong>Career Acceleration &amp; Skill Mapping</strong> – Rs 39,999</li>
+          <li><strong>Thesis Data Pro</strong> – Rs 9,000</li>
+          <li><strong>Basic Static Website Development</strong> – Rs 800,000</li>
+          <li><strong>AI/ML Teaching Program</strong> – Rs 180,000</li>
+        </ul>
+      </section>
+
+      <section id="tier3" class="mb-10" aria-label="Tier 3 Advanced Digital Solutions & Business Strategy">
+        <h4><span class="font-normal">3</span> Tier 3: Advanced Digital Solutions &amp; Business Strategy</h4>
+        <p class="italic">For mature businesses and senior decision-makers seeking comprehensive solutions.</p>
+        <ul>
+          <li><strong>Dynamic CMS-Based Website Development</strong> – Rs 5,500,000</li>
+          <li><strong>Business Strategy &amp; Tier Design Consulting</strong> – Rs 2,500,000</li>
+          <li><strong>Custom Website with Advanced Features</strong> – Rs 18,000,000</li>
+          <li><strong>Data-Driven App Development</strong> – Rs 18,000,000</li>
+          <li><strong>Basic App (MVP) Development</strong> – Rs 8,000,000</li>
+          <li><strong>E-commerce / Booking App Development</strong> – Rs 60,000,000</li>
+          <li><strong>Social / On-Demand App Development</strong> – Rs 160,000,000</li>
+        </ul>
+      </section>
+
+      <section id="specialty" class="mb-10" aria-label="Specialty Consulting">
+        <h4><span class="font-normal">4</span> Specialty Consulting</h4>
+        <p class="italic">Niche and targeted consulting for unique business needs.</p>
+        <ul>
+          <li><strong>Astrology-Infused Business Consulting</strong> – Rs 111,000</li>
+          <li><strong>AI-Powered Content &amp; Branding Engine</strong> – Rs 90,000</li>
+        </ul>
+      </section>
+    </section>
+
+    <section id="contact" class="fade-in-up delay-500" aria-label="Contact Us Section">
+      <h3>Contact Us</h3>
+      <form id="contactForm" action="https://formsubmit.co/projectx47612@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New Contact Form Submission from Sarpware Solutions" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="#contact" />
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required aria-required="true" />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required aria-required="true" />
+        </div>
+        <div>
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+1234567890" pattern="^\+?[0-9\s\-]{7,15}$" aria-describedby="phoneHelp" />
+          <small id="phoneHelp" class="text-xs text-blue-700 italic">Optional, format: +1234567890</small>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required aria-required="true"></textarea>
+        </div>
+        <button type="submit" aria-label="Send Message">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="fade-in-up delay-600" role="contentinfo">
+    &copy; 2025 Sarpware Solutions. All rights reserved.
+  </footer>
+
+</body>
+</html>
